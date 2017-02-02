@@ -5,7 +5,7 @@ A milestone is composed of multiple issues and will be complete once they are al
 
 ## Creating and Working on Issues
 
-* Every week, we will aim to complete a number of issues contained in a milestone. E.g. Milestone 1 will run from 07/02/2017 - 14/02/2017 and be composed of x issues.
+* Every week, we will aim to complete a number of issues contained in a milestone. E.g. Milestone 1 will run from 07/02/2017 - 14/02/2017.
 * New issues can be created at any time and added to the **Backlog**, though the majority of these will be written together during meetings.
 * During weekly meetings we will assign issues for the next milestone - these can then be moved from **Backlog** to **Ready**.
 
