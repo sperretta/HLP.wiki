@@ -29,6 +29,7 @@ In the project tab, issues/cards can be placed in the following lists/swimlanes:
 * **Review** - This swimlane contains issues/cards which have been finished but need to be reviewed before merging.
 * **Complete** - This swimlane contains issues/cards which are finished and are ready to merge, after which the ticket will be closed.
 
+***
 
 # Branches and Merging
 
