@@ -14,7 +14,9 @@ Names must be meaningful and help put across the purpose of the item while remai
 E.g. myVariableName
 
 ## Top Level Functions
-**These should be written in upper case camelCase.**
+**These should be written in upper case CamelCase.**
+
+E.g. MyTopLevelFunction
 
 ## Files
 A file should contain a single module, and **its name should be the name of the contained function with a file extension**.
