@@ -5,11 +5,15 @@ A milestone is composed of multiple issues and will be complete once they are al
 
 ## Labels
 
+Issues can be assigned the following labels:
+
 * **Bug** - An issue is assigned this label if it is describing undesired behaviour which is to be fixed.
 * **Enhancement** - An issue is assigned this label if it is improving an existing feature.
 * **Feature** - An issue is assigned this label if it is implementing a standard described feature.
 
 ## Swimlanes
+
+In the project tab, issues/cards can be placed in the following lists/swimlanes:
 
 * **Backlog** - This swimlane contains issues/cards which are unassigned.
 * **Ready** - This swimlane contains issues/cards which have been assigned to someone but are not actively being worked on.
