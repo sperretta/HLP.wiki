@@ -39,7 +39,7 @@ In order to effectively use Git, each issue should be worked on in its own separ
 
 The branch name should be short but describe the issue it is related to, prefixed with the issue label:
 
-E.g. features/tcp-server or bugs/query-deadlock.
+E.g. *features/tcp-server* or *bugs/query-deadlock*.
 
 ## Merging
 
