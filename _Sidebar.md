@@ -1,3 +1,3 @@
-* Internal
-    * Coding Meta-Standard
-    * Workflow
+* # Internal
+    * [[Coding Meta-Standard|Coding-Meta-Standard]]
+    * [[Workflow|Workflow]]
