@@ -32,7 +32,7 @@ In the project tab, issues/cards can be placed in the following lists/swimlanes:
 
 # Branches and Merging
 
-In order to effectively use Git, each separate issue should be worked on in its own separate branch.
+In order to effectively use Git, each issue should be worked on in its own separate branch.
 
 ## Branch Names
 
