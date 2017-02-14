@@ -76,51 +76,104 @@ _statement_ ::=
 > ;
 
 _select_ ::=
-> SELECT _column\_name list_
+> SELECT _column_name_list_
 
-> FROM _table\_name list_
+> FROM _table_name_list_
 
-> [ WHERE _conditions_ ]
+> [ WHERE _conditions_list_ ]
 
-> [ ORDER BY _order list_ ]
+> [ ORDER BY _order_list_ ]
 
-> [ LIMIT _number\_rows_ [ OFFSET _offset\_rows_ ] ]
+> [ LIMIT _number_rows_ [ OFFSET _offset_rows_ ] ]
 
-_column\_name list_ ::=
-> _column\_name_ { , _column\_name_ }
+_column_name_list_ ::=
+> _column_name_ { , _column_name_ }
 
-_column\_name_ ::=
+_column_name_ ::=
 > \<string\>
 
-_table\_name list_ ::=
-> _table\_name_ { , _table\_name_ }
+_table_name_list_ ::=
+> _table_name_ { , _table_name_ }
 
-_table\_name_ ::=
+_table_name_ ::=
 > \<string\>
+
+_conditions_list ::=
+> _conditions_ { AND | OR _conditions_ }
 
 _conditions_ ::=
->
+> _column_name_ _operator_ _column_value_ { , _column_name_ _operator_ _column_value_ }
 
-_order list_ ::=
-> _column\_name_ ASC|DESC { , _column\_name_ ASC|DESC}
+_operator_ ::=
+> = | \<\> | \> | \< | \>= | \<=
 
-_number\_rows_ ::=
+_order_list_ ::=
+> _column_name_ ASC|DESC { , _column_name_ ASC|DESC}
+
+_number_rows_ ::=
 > \<int\>
 
-_offset\_rows_ ::=
+_offset_rows_ ::=
 > \<int\>
 
 _alter_ ::=
-> ALTER TABLE
+> ALTER TABLE _table_name_
+
+> _add_columns_ | _modify_columns_ | _remove_columns_ | _rename_columns_ | _rename_table_
+
+_add_columns ::=
+> ADD _column_type_list_
+
+_modify_columns_ ::=
+> MODIFY _column_type_list_
+
+_remove_columns_ ::=
+> DROP COLUMN _column_name_list_
+
+_rename_table_ ::=
+> CHANGE COLUMN _old_column_name_ TO _new_column_name_
+
+_rename_table_ ::=
+> RENAME TO _new_table_name_
+
+_column_type_list_ ::=
+> _column_name_ _type_
+
+> | (_column_name_ _type_ { , _column_name_ _type_ })
+
+_old_column_name_ ::=
+> \<string\>
+
+_new_column_name_ ::=
+> \<string\>
+
+_new_table_name_ ::=
+> \<string\>
 
 _update_ ::=
-> UPDATE
+> UPDATE _table_name_
+
+> SET _set_column_list_
+
+> [ WHERE _conditions_list_ ]
+
+_set_column_list_ ::=
+> _column_name_ = _column_value_ { , _column_name_ = _column_value_ }
+
+_column_value_ ::=
+> \<column contents type\>
 
 _set_ ::=
-> SET _varName_ = _select_ | _value_ // Where _value_ type matches _varName_
+> SET _varName_ = _select_ | _value_ | _operation_ // Where RHS type matches _varName_ type
 
 _declare_ ::=
 > DECLARE _varName_ _type_
+
+_operation_ ::=
+> _select_ | _value_ | _varName_ maths_operator _select_ | _value_ | _varName { maths_operator _select_ | _value_ | _varName_
+
+maths_operator ::=
+> + | - | * | /
 
 _varName_ ::=
 > \<string\>
