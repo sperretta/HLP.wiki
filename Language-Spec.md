@@ -1,72 +1,3 @@
-# Commands
-ALTER TABLE table_name ADD column datatype;
-
-_ALTER TABLE adds columns to a table_
-
-SELECT column_name(s) FROM table_name WHERE column1 = value1 AND column2 = value2;
-
-_AND combines two conditions_
-
-SELECT column_name AS 'Alias' FROM table_name;
-
-_Returns column with 'alias' as name_
-
-SELECT AVG(column_name) FROM table_name;
-
-_Get average of column_
-
-SELECT column_name(s) FROM table_name WHERE column_name BETWEEN value1 AND value2;
-
-_Get results inside range_
-
-SELECT column_name(s) FROM table_name LIMIT number;
-
-_Get limited number of rows_
-
-SELECT MAX(column_name) FROM table_name;
-
-_Get max value of column_
-
-SELECT MIN(column_name) FROM table_name;
-
-_Get min value of column_
-
-SELECT column_name FROM table_name WHERE column_name = value1 OR column_name = value2;
-
-_Get columns with filtered rows_
-
-SELECT column_name(s) FROM table_name ORDER BY column_name ASC|DESC;
-
-_Get columns, order by a particular column_
-
-SELECT column_name(s) FROM table1 LEFT JOIN table2 ON table1.column_name = table2.column_name;
-
-_Join two tables_
-
-SELECT ROUND(column_name, integer) FROM table_name;
-
-_Round to that many decimal places_
-
-SELECT column_name FROM table_name;
-
-_Select_
-
-SELECT DISTINCT column_name FROM table_name;
-
-_Only want distinct values in the column_
-
-SELECT SUM(column_name) FROM table_name;
-
-_Sum column_
-
-UPDATE table_name SET some_column = some_value WHERE some_column = some_value;
-
-_Update row in column_
-
-SELECT column_name(s) FROM table_name WHERE column_name operator value;
-
-_Filter rows_
-
 # Specification
 (Extended BNF)
 
@@ -183,6 +114,47 @@ _value_ ::=
 
 _type_ ::=
 > \<string\>
+
+# Commands not yet implemented
+SELECT column_name AS 'Alias' FROM table_name;
+
+_Returns column with 'alias' as name_
+
+SELECT AVG(column_name) FROM table_name;
+
+_Get average of column_
+
+SELECT column_name(s) FROM table_name WHERE column_name BETWEEN value1 AND value2;
+
+_Get results inside range_
+
+SELECT column_name(s) FROM table_name LIMIT number;
+
+_Get limited number of rows_
+
+SELECT MAX(column_name) FROM table_name;
+
+_Get max value of column_
+
+SELECT MIN(column_name) FROM table_name;
+
+_Get min value of column_
+
+SELECT column_name(s) FROM table1 LEFT JOIN table2 ON table1.column_name = table2.column_name;
+
+_Join two tables_
+
+SELECT ROUND(column_name, integer) FROM table_name;
+
+_Round to that many decimal places_
+
+SELECT DISTINCT column_name FROM table_name;
+
+_Only want distinct values in the column_
+
+SELECT SUM(column_name) FROM table_name;
+
+_Sum column_
 
 # Sources
 https://www.codecademy.com/articles/sql-commands?r=master
