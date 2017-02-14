@@ -3,3 +3,4 @@
     * [[Workflow|Workflow]]
 * **Documentation**
     * [[Design|Design]]
+    * [[Language Spec|Language Spec]]
