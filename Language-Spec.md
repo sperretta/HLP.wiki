@@ -70,7 +70,8 @@ _Filter rows_
 # Specification
 (Extended BNF)
 
-_statement_ ::= _select_ | _alter_ | _update_
+_statement_ ::=
+> _select_ | _alter_ | _update_
 
 _select_ ::=
 > SELECT _column\_name list_
@@ -79,19 +80,38 @@ _select_ ::=
 
 > [ WHERE _conditions_ ]
 
-> ORDER BY 
+> [ ORDER BY _order list_ ]
 
-_column\_name list_ ::= _column\_name_ { , _column\_name_ }
+> [ LIMIT _number\_rows_ [ OFFSET _offset\_rows_ ] ]
 
-_column\_name_ ::= \<string\>
+> ;
 
-_table\_name_ ::= \<string\>
+_column\_name list_ ::=
+> _column\_name_ { , _column\_name_ }
+
+_column\_name_ ::=
+> \<string\>
+
+_table\_name_ ::=
+> \<string\>
 
 _conditions_ ::=
+>
 
-_alter_ ::= ALTER TABLE
+_order list_ ::=
+> _column\_name_ ASC|DESC { , _column\_name_ ASC|DESC}
 
-_update_ ::= UPDATE 
+_number\_rows_ ::=
+> \<int\>
+
+_offset\_rows_ ::=
+> \<int\>
+
+_alter_ ::=
+> ALTER TABLE
+
+_update_ ::=
+> UPDATE 
 
 # Sources
 https://www.codecademy.com/articles/sql-commands?r=master
