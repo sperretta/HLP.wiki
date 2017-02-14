@@ -71,12 +71,14 @@ _Filter rows_
 (Extended BNF)
 
 _statement_ ::=
-> _select_ | _alter_ | _update_
+> _select_ | _alter_ | _update_ | _set_ | _declare_
+
+> ;
 
 _select_ ::=
 > SELECT _column\_name list_
 
-> FROM _table\_name_
+> FROM _table\_name list_
 
 > [ WHERE _conditions_ ]
 
@@ -84,13 +86,14 @@ _select_ ::=
 
 > [ LIMIT _number\_rows_ [ OFFSET _offset\_rows_ ] ]
 
-> ;
-
 _column\_name list_ ::=
 > _column\_name_ { , _column\_name_ }
 
 _column\_name_ ::=
 > \<string\>
+
+_table\_name list_ ::=
+> _table\_name_ { , _table\_name_ }
 
 _table\_name_ ::=
 > \<string\>
@@ -111,7 +114,22 @@ _alter_ ::=
 > ALTER TABLE
 
 _update_ ::=
-> UPDATE 
+> UPDATE
+
+_set_ ::=
+> SET _varName_ = _select_ | _value_ // Where _value_ type matches _varName_
+
+_declare_ ::=
+> DECLARE _varName_ _type_
+
+_varName_ ::=
+> \<string\>
+
+_value_ ::=
+> \<varName type\>
+
+_type_ ::=
+> \<string\>
 
 # Sources
 https://www.codecademy.com/articles/sql-commands?r=master
