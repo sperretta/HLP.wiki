@@ -1,1 +1,4 @@
 Discussion of database structure goes here.
+This can be done with a linked list of linked lists. The top-level linked list contains the linked lists corresponding to each column, as well as string identifier. That means that selecting items by a parameter, or performing such actions as averaging can be done faster, and the low-level linked lists will all have a set data type. The rows are inferred by the number in the linked list. This means we will have to put in a filler whenever the user neglects to add a parameter for an element.
+
+To start with, the data will be saved as strings, with each column being a row. 
