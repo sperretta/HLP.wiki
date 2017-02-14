@@ -7,15 +7,47 @@ _statement_ ::=
 > ;
 
 _select_ ::=
-> SELECT _column_name_list_
+> SELECT [ DISTINCT ] _column_name_wrapped_list_
 
 > FROM _table_name_list_
+
+> [ _join_option_ ]
 
 > [ WHERE _conditions_list_ ]
 
 > [ ORDER BY _order_list_ ]
 
 > [ LIMIT _number_rows_ [ OFFSET _offset_rows_ ] ]
+
+_join_option_ ::=
+> _join_type_ _table_name_
+
+> ON _conditions_list_
+
+_join_type_
+> [ INNER ] JOIN
+
+> | LEFT [ OUTER ] JOIN
+
+> | RIGHT [ OUTER ] JOIN
+
+> | FULL [ OUTER ] JOIN
+
+_column_name_wrapped_list_ ::=
+> _column_name_wrapped { , _column_name_wrapped_ }
+
+_column_name_wrapped ::=
+> _column_function_ ( _column_name_ )
+
+> | _column_name_
+
+> | _column_name_ AS '_alias_name_'
+
+_alias_name_ ::=
+> \<string\>
+
+_column_function_ ::=
+> AVG | MAX | MIN | SUM | ROUND //Note ROUND has two arguments (2nd being an integer)
 
 _column_name_list_ ::=
 > _column_name_ { , _column_name_ }
@@ -29,8 +61,10 @@ _table_name_list_ ::=
 _table_name_ ::=
 > \<string\>
 
-_conditions_list ::=
+_conditions_list_ ::=
 > _conditions_ { AND | OR _conditions_ }
+
+> | BETWEEN _value_ AND _value_
 
 _conditions_ ::=
 > _column_name_ _operator_ _column_value_ { , _column_name_ _operator_ _column_value_ }
@@ -114,47 +148,6 @@ _value_ ::=
 
 _type_ ::=
 > \<string\>
-
-# Commands not yet implemented
-SELECT column_name AS 'Alias' FROM table_name;
-
-_Returns column with 'alias' as name_
-
-SELECT AVG(column_name) FROM table_name;
-
-_Get average of column_
-
-SELECT column_name(s) FROM table_name WHERE column_name BETWEEN value1 AND value2;
-
-_Get results inside range_
-
-SELECT column_name(s) FROM table_name LIMIT number;
-
-_Get limited number of rows_
-
-SELECT MAX(column_name) FROM table_name;
-
-_Get max value of column_
-
-SELECT MIN(column_name) FROM table_name;
-
-_Get min value of column_
-
-SELECT column_name(s) FROM table1 LEFT JOIN table2 ON table1.column_name = table2.column_name;
-
-_Join two tables_
-
-SELECT ROUND(column_name, integer) FROM table_name;
-
-_Round to that many decimal places_
-
-SELECT DISTINCT column_name FROM table_name;
-
-_Only want distinct values in the column_
-
-SELECT SUM(column_name) FROM table_name;
-
-_Sum column_
 
 # Sources
 https://www.codecademy.com/articles/sql-commands?r=master
