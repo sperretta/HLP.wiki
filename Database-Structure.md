@@ -1,4 +1,13 @@
-Discussion of database structure goes here.
-This can be done with a linked list of linked lists. The top-level linked list contains the linked lists corresponding to each column, as well as string identifier. That means that selecting items by a parameter, or performing such actions as averaging can be done faster, and the low-level linked lists will all have a set data type. The rows are inferred by the number in the linked list. This means we will have to put in a filler whenever the user neglects to add a parameter for an element.
+This will be done as a linked list of linked lists. 
 
-To start with, the data will be saved as strings, with each column being a row. 
+The top-level linked list contains the linked lists corresponding to each row, as well as string identifier. Storing the values as options allows us to have rows where only some of the parameters are given. The types accepted are string (up to 255 characters) , byte (8 bit), int (32 bit), float (64 bit), boolean, date, time
+
+* The top-level linked list contains the low level linked lists, each of which represents one row of the database. 
+* The low-level linked lists is doubly linked, with each node having a pointer to both the next and the previous node.
+* The nodes all contain:
+    * A string with the name for the parameter (column name)
+    * The value, represented as a DU (Int of Option int, String of Option string, etc.)
+    * A pointer to the previous node
+    * A pointer to the last node
+
+To start with, the data will be saved as strings, with each row being a line. 
