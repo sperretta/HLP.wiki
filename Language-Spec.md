@@ -99,9 +99,9 @@ _declare_ ::=
 > DECLARE _varName_ _type_
 
 _operation_ ::=
-> _select_ | _value_ | _varName_ maths_operator _select_ | _value_ | _varName { maths_operator _select_ | _value_ | _varName_
+> _select_ | _value_ | _varName_ maths_operator_ _select_ | _value_ | _varName { _maths_operator_ _select_ | _value_ | _varName_
 
-maths_operator ::=
+_maths_operator_ ::=
 > + | - | * | /
 
 _varName_ ::=
