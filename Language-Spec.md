@@ -2,16 +2,14 @@
 (Extended BNF)
 
 _statement_ ::=
-> _select_ | _alter_ | _update_ | _set_ | _declare_
+> _select_ | _insert_ | _update_ | _set_ | _declare_ | _delete_
 
 > ;
 
 _select_ ::=
-> SELECT [ DISTINCT ] _column_name_wrapped_list_
+> SELECT _column_name_wrapped_list_
 
 > FROM _table_name_list_
-
-> [ _join_option_ ]
 
 > [ WHERE _conditions_list_ ]
 
@@ -19,19 +17,17 @@ _select_ ::=
 
 > [ LIMIT _number_rows_ [ OFFSET _offset_rows_ ] ]
 
-_join_option_ ::=
-> _join_type_ _table_name_
+_insert_ ::=
+> INSERT INTO _table_name_
 
-> ON _conditions_list_
+> [(_column_name_list_)]
 
-_join_type_
-> [ INNER ] JOIN
+> VALUES (_value_ { , _value_ })
 
-> | LEFT [ OUTER ] JOIN
+_delete_ ::=
+> DELETE FROM _table_name_
 
-> | RIGHT [ OUTER ] JOIN
-
-> | FULL [ OUTER ] JOIN
+> WHERE [condition]
 
 _column_name_wrapped_list_ ::=
 > _column_name_wrapped { , _column_name_wrapped_ }
@@ -81,39 +77,7 @@ _number_rows_ ::=
 _offset_rows_ ::=
 > \<int\>
 
-_alter_ ::=
-> ALTER TABLE _table_name_
-
-> _add_columns_ | _modify_columns_ | _remove_columns_ | _rename_columns_ | _rename_table_
-
-_add_columns ::=
-> ADD _column_type_list_
-
-_modify_columns_ ::=
-> MODIFY _column_type_list_
-
-_remove_columns_ ::=
-> DROP COLUMN _column_name_list_
-
-_rename_table_ ::=
-> CHANGE COLUMN _old_column_name_ TO _new_column_name_
-
-_rename_table_ ::=
-> RENAME TO _new_table_name_
-
-_column_type_list_ ::=
-> _column_name_ _type_
-
 > | (_column_name_ _type_ { , _column_name_ _type_ })
-
-_old_column_name_ ::=
-> \<string\>
-
-_new_column_name_ ::=
-> \<string\>
-
-_new_table_name_ ::=
-> \<string\>
 
 _update_ ::=
 > UPDATE _table_name_
@@ -147,6 +111,72 @@ _value_ ::=
 > \<varName type\>
 
 _type_ ::=
+> \<string\>
+
+# Potential Enhancements
+
+**Improved** _statement_ ::=
+> _select_ | _alter_ | _insert_ | _update_ | _set_ | _declare_ | _delete_
+
+> ;
+
+**Improved** _select_ ::=
+> SELECT [ DISTINCT ] _column_name_wrapped_list_
+
+> FROM _table_name_list_
+
+> [ _join_option_ ]
+
+> [ WHERE _conditions_list_ ]
+
+> [ ORDER BY _order_list_ ]
+
+> [ LIMIT _number_rows_ [ OFFSET _offset_rows_ ] ]
+
+_join_option_ ::=
+> _join_type_ _table_name_
+
+> ON _conditions_list_
+
+_join_type_
+> [ INNER ] JOIN
+
+> | LEFT [ OUTER ] JOIN
+
+> | RIGHT [ OUTER ] JOIN
+
+> | FULL [ OUTER ] JOIN
+
+_alter_ ::=
+> ALTER TABLE _table_name_
+
+> _add_columns_ | _modify_columns_ | _remove_columns_ | _rename_columns_ | _rename_table_
+
+_add_columns_ ::=
+> ADD _column_type_list_
+
+_modify_columns_ ::=
+> MODIFY _column_type_list_
+
+_remove_columns_ ::=
+> DROP COLUMN _column_name_list_
+
+_rename_table_ ::=
+> CHANGE COLUMN _old_column_name_ TO _new_column_name_
+
+_rename_table_ ::=
+> RENAME TO _new_table_name_
+
+_column_type_list_ ::=
+> _column_name_ _type_
+
+_old_column_name_ ::=
+> \<string\>
+
+_new_column_name_ ::=
+> \<string\>
+
+_new_table_name_ ::=
 > \<string\>
 
 # Sources
