@@ -2,7 +2,7 @@
 (Extended BNF)
 
 _statement_ ::=
-> _select_ | _insert_ | _update_ | _set_ | _declare_ | _delete_
+> _select_ | _insert_ | _update_ | _set_ | _declare_ | _delete_ | _create_
 
 > ;
 
@@ -112,6 +112,15 @@ _value_ ::=
 
 _type_ ::=
 > \<string\>
+
+_create_ ::=
+> CREATE TABLE \<table_name\> (
+
+> \<column_name\> \<type\>,
+
+> {\<column_name\> \<type\>,}
+
+> )
 
 # Potential Enhancements
 
