@@ -116,9 +116,9 @@ _type_ ::=
 _create_ ::=
 > CREATE TABLE \<table_name\> (
 
-> \<column_name\> \<type\>,
+> \<column_name\> \<type\>
 
-> {\<column_name\> \<type\>,}
+> {, \<column_name\> \<type\>}
 
 > )
 
