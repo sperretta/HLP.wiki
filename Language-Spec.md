@@ -27,105 +27,110 @@ _Insert_ ::=
 
 > VALUES (_ValueList_)
 
-_delete_ ::=
-> DELETE FROM _table_name_
+_Update_ ::=
+> UPDATE _TableName_
 
-> WHERE [condition]
+> SET _SetColumnList_
 
-_column_name_wrapped_list_ ::=
-> _column_name_wrapped { , _column_name_wrapped_ }
+> [ WHERE _ConditionsList_ ]
 
-_column_name_wrapped ::=
-> _column_function_ ( _column_name_ )
+_Set_ ::=
+> SET _varName_ = _Select_ | _Value_ | _Operation_ // Where RHS type matches _varName_ type
 
-> | _column_name_
-
-> | _column_name_ AS '_alias_name_'
-
-_alias_name_ ::=
-> \<string\>
-
-_column_function_ ::=
-> AVG | MAX | MIN | SUM | ROUND //Note ROUND has two arguments (2nd being an integer)
-
-_column_name_list_ ::=
-> _column_name_ { , _column_name_ }
-
-_column_name_ ::=
-> \<string\>
-
-_table_name_list_ ::=
-> _table_name_ { , _table_name_ }
-
-_table_name_ ::=
-> \<string\>
-
-_conditions_list_ ::=
-> _conditions_ { AND | OR _conditions_ }
-
-> | BETWEEN _value_ AND _value_
-
-_conditions_ ::=
-> _column_name_ _operator_ _column_value_ { , _column_name_ _operator_ _column_value_ }
-
-_operator_ ::=
-> = | \<\> | \> | \< | \>= | \<=
-
-_order_list_ ::=
-> _column_name_ ASC|DESC { , _column_name_ ASC|DESC}
-
-_number_rows_ ::=
-> \<int\>
-
-_offset_rows_ ::=
-> \<int\>
-
-> | (_column_name_ _type_ { , _column_name_ _type_ })
-
-_update_ ::=
-> UPDATE _table_name_
-
-> SET _set_column_list_
-
-> [ WHERE _conditions_list_ ]
-
-_set_column_list_ ::=
-> _column_name_ = _column_value_ { , _column_name_ = _column_value_ }
-
-_column_value_ ::=
-> \<column contents type\>
-
-_set_ ::=
-> SET _varName_ = _select_ | _value_ | _operation_ // Where RHS type matches _varName_ type
-
-_declare_ ::=
+_Declare_ ::=
 > DECLARE _varName_ _type_
 
-_operation_ ::=
-> _select_ | _value_ | _varName_ maths_operator_ _select_ | _value_ | _varName { _maths_operator_ _select_ | _value_ | _varName_
+_Delete_ ::=
+> DELETE FROM _TableNameList_
 
-_maths_operator_ ::=
+> WHERE [_ConditionsList_]
+
+_Create_ ::=
+> CREATE TABLE _TableName_
+
+> (_ColumnTypeList_)
+
+_SetColumnList_ ::=
+> _ColumnName_ = _Value_ { , _ColumnName_ = _Value_ }
+
+_OrderList_ ::=
+> _ColumnName_ ASC|DESC
+
+_ValueList_ ::=
+> _Value_ { , _Value_}
+
+_TableNameList_ ::=
+> _TableName_ { , _TableName_ }
+
+_ColumnNameWrappedList_ ::=
+> _ColumnNameWrapped_ { , _ColumnNameWrapped_ }
+
+_ColumnNameList_ ::=
+> _ColumnName_ { , _ColumnName_ }
+
+_ColumnNameWrapped_ ::=
+> _ColumnFunction_ ( _ColumnName_ )
+
+> | _ColumnName_
+
+> | _ColumnName_ AS '_AliasName_'
+
+_ColumnTypeList_ ::=
+> _ColumnName_ _type_ { , _ColumnName_ _type_ }
+
+_ConditionsList_ ::=
+> _Condition_ { AND | OR _Condition_ }
+
+_Conditions_ ::=
+> _ColumnName_ _Operator_ _ColumnValue_ { , _ColumnName_ _Operator_ _ColumnValue_ }
+
+_Value_ ::=
+> \<int\> | \<float\> | \<string\> | _varName_
+
+_Condition_ ::=
+> _ColumnName_ | _Operator_ | _Value_
+
+_TableName_ ::=
+> \<string\>
+
+_ColumnName_ ::=
+> \<string\>
+
+_Operation_ ::=
+> _OperationItem_ { _MathsOperator_ _OperationItem_ }
+
+_OperationItem_ ::=
+> _Select_ | _Value_
+
+_AliasName_ ::=
+> \<string\>
+
+_ColumnFunction_ ::=
+> AVG | MAX | MIN | SUM | ROUND //Note ROUND has two arguments (2nd being an integer)
+
+_Operator_ ::=
+> = | \<\> | \> | \< | \>= | \<=
+
+_NumberRows_ ::=
+> \<int\>
+
+_OffsetRows_ ::=
+> \<int\>
+
+_ColumnValue_ ::=
+> \<column contents type\>
+
+_MathsOperator_ ::=
 > + | - | * | /
 
 _varName_ ::=
 > \<string\>
 
-_value_ ::=
-> \<varName type\>
-
 _type_ ::=
 > \<string\>
 
-_create_ ::=
-> CREATE TABLE \<table_name\> (
-
-> \<column_name\> \<type\>
-
-> {, \<column_name\> \<type\>}
-
-> )
-
 # Potential Enhancements
+Note: Old formatting.
 
 **Improved** _statement_ ::=
 > _select_ | _alter_ | _insert_ | _update_ | _set_ | _declare_ | _delete_
@@ -179,9 +184,6 @@ _rename_table_ ::=
 _rename_table_ ::=
 > RENAME TO _new_table_name_
 
-_column_type_list_ ::=
-> _column_name_ _type_
-
 _old_column_name_ ::=
 > \<string\>
 
@@ -190,6 +192,14 @@ _new_column_name_ ::=
 
 _new_table_name_ ::=
 > \<string\>
+
+_ConditionsList_ ::=
+> _Condition_ { AND | OR _Condition_ }
+
+> | BETWEEN _value_ AND _value_
+
+_OrderList_ ::=
+> _ColumnName_ ASC|DESC { , _ColumnName_ ASC|DESC}
 
 # Sources
 https://www.codecademy.com/articles/sql-commands?r=master
