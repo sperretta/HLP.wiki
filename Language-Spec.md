@@ -1,28 +1,31 @@
+# Further details
+See [[AST Format Page|Abstract-Syntax-Tree-Format]]
+
 # Specification
 (Extended BNF)
 
-_statement_ ::=
-> _select_ | _insert_ | _update_ | _set_ | _declare_ | _delete_ | _create_
+_Statement_ ::=
+> _Select_ | _Insert_ | _Update_ | _Set_ | _Declare_ | _Delete_ | _Create_
 
 > ;
 
-_select_ ::=
-> SELECT _column_name_wrapped_list_
+_Select_ ::=
+> SELECT _ColumnNameWrappedList_
 
-> FROM _table_name_list_
+> FROM _TableNameList_
 
-> [ WHERE _conditions_list_ ]
+> [ WHERE _ConditionsList_ ]
 
-> [ ORDER BY _order_list_ ]
+> [ ORDER BY _OrderList_ ]
 
-> [ LIMIT _number_rows_ [ OFFSET _offset_rows_ ] ]
+> [ LIMIT _NumberRows_ [ OFFSET _OffsetRows_ ] ]
 
-_insert_ ::=
-> INSERT INTO _table_name_
+_Insert_ ::=
+> INSERT INTO _TableName_
 
-> [(_column_name_list_)]
+> [(_ColumnNameList_)]
 
-> VALUES (_value_ { , _value_ })
+> VALUES (_ValueList_)
 
 _delete_ ::=
 > DELETE FROM _table_name_
