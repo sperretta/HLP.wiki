@@ -85,7 +85,7 @@ _Conditions_ ::=
 > _ColumnName_ _Operator_ _ColumnValue_ { , _ColumnName_ _Operator_ _ColumnValue_ }
 
 _Value_ ::=
-> \<int\> | \<float\> | \<string\> | _varName_
+> \<int\> | \<float\> | \<byte\> | \<bool\> | \<string\> | _varName_
 
 _Condition_ ::=
 > _ColumnName_ | _Operator_ | _Value_
