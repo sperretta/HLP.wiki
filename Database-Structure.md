@@ -9,6 +9,7 @@ The top-level linked list contains the linked lists corresponding to each row, a
     * A pointer to the previous node
     * A pointer to the last node
 
+These tables will then be stored in a top-top level linked list, holding all the data of the server. 
+
 To start with, the data will be saved as strings, with each row being a line.
 
-These tables will then be stored in a top-top level linked list, holding all the data of the server. 
